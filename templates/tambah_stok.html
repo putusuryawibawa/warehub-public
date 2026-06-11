@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Input Barang Masuk</h4>
+            </div>
+            <div class="card-body">
+                <form action="/inventory/add" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Pilih Barang</label>
+                        <select class="form-select" name="item_id" required>
+                            {% for item in items %}
+                            <option value="{{ item.id }}">{{ item.name }} ({{ item.unit }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pilih Gudang</label>
+                        <select class="form-select" name="warehouse_id" required>
+                            {% for wh in warehouses %}
+                            <option value="{{ wh.id }}">{{ wh.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Jumlah Masuk</label>
+                        <input type="number" class="form-mix form-control" name="quantity" min="1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nomor Batch</label>
+                        <input type="text" class="form-control" name="batch_number" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tanggal Kedaluwarsa (Opsional)</label>
+                        <input type="date" class="form-control" name="expired_date">
+                        <small class="text-muted">Kosongkan jika barang tidak memiliki masa kedaluwarsa.</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Simpan Barang Masuk</button>
+                        <a href="/inventory" class="btn btn-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Riwayat Transaksi Gudang</h2>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Waktu</th>
+                    <th>Kode Transaksi</th>
+                    <th>Nama Barang</th>
+                    <th>Gudang</th>
+                    <th>Tipe</th>
+                    <th>Jumlah</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trx in transactions %}
+                <tr>
+                    <td>{{ trx.time_created.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td><strong>{{ trx.transaction_code }}</strong></td>
+                    <td>{{ trx.inventory_rel.item_rel.name }}</td>
+                    <td>{{ trx.inventory_rel.warehouse_rel.name }}</td>
+                    <td>
+                        {% if trx.type == 'IN' %}
+                        <span class="badge bg-success">MASUK (IN)</span>
+                        {% else %}
+                        <span class="badge bg-danger">KELUAR (OUT)</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ trx.quantity }}</td>
+                    <td><small class="text-muted">{{ trx.notes }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

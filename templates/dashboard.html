@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Dashboard Utama</h2>
+        <p class="text-muted">Selamat datang kembali, <strong>{{ session.get('user_name') }}</strong>.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card bg-primary text-white shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Jenis Stok Dipantau</h5>
+                <h1 class="display-4 fw-bold">{{ total_stok }}</h1>
+                <p class="card-text">Baris item aktif di gudang Anda saat ini.</p>
+                <a href="/inventory" class="text-white text-decoration-none fw-bold small">Lihat Detail →</a>
+            </div>
+        </div>
+    </div>
+    
+    </div>
+{% endblock %}

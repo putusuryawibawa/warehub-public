@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">🏢 Tambah Master Gudang Baru</h4>
+            </div>
+            <div class="card-body">
+                <form action="/warehouses/add" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Gudang / Cabang</label>
+                        <input type="text" class="form-control" name="name" placeholder="Contoh: Gudang Barat / Gudang Bekasi" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Lokasi / Alamat</label>
+                        <input type="text" class="form-control" name="location" placeholder="Contoh: Jl. Diponegoro No. 12" required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">Simpan Gudang Baru</button>
+                        <a href="/dashboard" class="btn btn-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

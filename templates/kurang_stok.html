@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Input Barang Keluar (Stock Out)</h4>
+            </div>
+            <div class="card-body">
+                <form action="/inventory/reduce" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Pilih Barang & Lokasi Gudang</label>
+                        <select class="form-select" name="inventory_id" required>
+                            {% for inv in inventory_list %}
+                                {% if inv.stock > 0 %}
+                                <option value="{{ inv.id }}">
+                                    {{ inv.item_rel.name }} - {{ inv.warehouse_rel.name }} (Batch: {{ inv.batch_number }}) | Sisa Stok: {{ inv.stock }}
+                                </option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Jumlah Keluar</label>
+                        <input type="number" class="form-control" name="quantity" min="1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Keterangan / Catatan</label>
+                        <textarea class="form-control" name="notes" rows="2" placeholder="Contoh: Dikirim ke Toko Cabang B" required></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">Simpan Barang Keluar</button>
+                        <a href="/inventory" class="btn btn-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
